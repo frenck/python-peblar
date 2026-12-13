@@ -1746,6 +1746,18 @@ def test_charge_limiter_reserved() -> None:
     assert ev_interface.charge_current_limit_source is ChargeLimiter.RESERVED
 
 
+def test_charge_limiter_randomized_start_delay() -> None:
+    """Test the randomized start delay limiter source is recognised."""
+    ev_interface = PeblarEVInterface.from_json(
+        patched_fixture(
+            "ev_interface.json", ChargeCurrentLimitSource="Randomized start delay"
+        ),
+    )
+    assert (
+        ev_interface.charge_current_limit_source is ChargeLimiter.RANDOMIZED_START_DELAY
+    )
+
+
 # ---------------------------------------------------------------------------
 # Device state endpoints
 # ---------------------------------------------------------------------------
