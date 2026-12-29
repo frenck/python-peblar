@@ -214,6 +214,9 @@ class ChargeLimiter(StrEnum):
     POWER_FACTOR = "Power factor"
     """Charging limited by the maximum current due to power factor."""
 
+    RANDOMIZED_START_DELAY = "Randomized start delay"
+    """Charging delayed by a randomized start delay, as required in the UK."""
+
     RESERVED = "Reserved"
     """Charging limited by a source reserved for internal development."""
 
